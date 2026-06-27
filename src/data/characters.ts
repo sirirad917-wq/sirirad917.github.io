@@ -27,21 +27,21 @@ export const characters: CharacterBuild[] = [
     element: "Spectro",
     weapon: "Rectifier",
     role: "Sustain / Amplifier",
-    status: "Draft",
+    status: "Verified",
     priority: "Core",
-    updated: "2026-06-26",
+    updated: "2026-06-27",
     summary:
-      "Universal sustain slot with low field time and strong team utility. Keep the page current with live patch testing before publishing.",
+      "2.6-checked universal sustain with low field time, stable healing, and easy teamwide utility. She remains the default support when Shorekeeper is busy.",
     bestWeapon: "Variation",
-    alternativeWeapons: ["Comet Flare", "Rectifier of Voyager"],
+    alternativeWeapons: ["Jinzhou Keeper", "Comet Flare", "Rectifier of Voyager"],
     echoSet: "Rejuvenating Glow",
     mainStats: ["Cost 4: Healing Bonus", "Cost 3: Energy Regen", "Cost 1: ATK%"],
-    subStats: ["Energy Regen", "ATK%", "Resonance Liberation DMG", "Flat ATK"],
+    subStats: ["Energy Regen", "ATK%", "Healing Bonus", "Flat ATK"],
     skillPriority: ["Resonance Liberation", "Forte Circuit", "Resonance Skill", "Intro Skill", "Basic Attack"],
     teams: ["Any main DPS + Verina + off-field damage", "Jinhsi + Verina + coordinated attacker"],
     notes: [
-      "Use this as the site template for support characters.",
-      "Replace weapon and stat recommendations after current-patch testing."
+      "2.6 does not change her core build: Rejuvenating Glow and fast Concerto generation are still the priority.",
+      "Use Shorekeeper for higher crit-buff ceiling; use Verina when you want the easiest plug-in healer."
     ]
   },
   {
@@ -51,21 +51,21 @@ export const characters: CharacterBuild[] = [
     element: "Aero",
     weapon: "Broadblade",
     role: "On-field DPS",
-    status: "Draft",
+    status: "Verified",
     priority: "Core",
-    updated: "2026-06-26",
+    updated: "2026-06-27",
     summary:
-      "Aero carry focused on burst windows and grouped damage. The page is structured for rotations, weapon comparisons, and team variants.",
+      "2.6-checked Aero carry focused on Liberation burst windows and Heavy Attack damage. Sierra Gale remains his standard Sonata set.",
     bestWeapon: "Verdant Summit",
-    alternativeWeapons: ["Ages of Harvest", "Autumntrace", "Broadblade of Night"],
+    alternativeWeapons: ["Lustrous Razor", "Ages of Harvest", "Autumntrace"],
     echoSet: "Sierra Gale",
     mainStats: ["Cost 4: Crit Rate or Crit DMG", "Cost 3: Aero DMG", "Cost 1: ATK%"],
-    subStats: ["Crit Rate", "Crit DMG", "ATK%", "Energy Regen", "Heavy Attack DMG"],
+    subStats: ["Crit Rate", "Crit DMG", "ATK%", "Heavy Attack DMG", "Energy Regen"],
     skillPriority: ["Resonance Liberation", "Forte Circuit", "Resonance Skill", "Basic Attack", "Intro Skill"],
-    teams: ["Jiyan + Mortefi + Verina", "Jiyan + Aero buffer + sustain"],
+    teams: ["Jiyan + Mortefi + Verina", "Jiyan + Mortefi + Shorekeeper"],
     notes: [
-      "Add a short rotation after recording your own test footage.",
-      "Keep alternative weapons grouped by free-to-play and gacha options."
+      "No 2.6 set replaces Sierra Gale for his normal carry build.",
+      "If the burst window feels late, add a small amount of Energy Regen before chasing more offensive sub-stats."
     ]
   },
   {
@@ -75,21 +75,21 @@ export const characters: CharacterBuild[] = [
     element: "Spectro",
     weapon: "Broadblade",
     role: "Burst DPS",
-    status: "Draft",
+    status: "Verified",
     priority: "Core",
-    updated: "2026-06-26",
+    updated: "2026-06-27",
     summary:
-      "High-impact Spectro damage dealer that benefits from teammates who feed coordinated attacks and quick swaps.",
+      "2.6-checked Spectro burst DPS that scales heavily with coordinated-attack teammates and clean Incandescence generation.",
     bestWeapon: "Ages of Harvest",
-    alternativeWeapons: ["Verdant Summit", "Autumntrace", "Broadblade of Voyager"],
+    alternativeWeapons: ["Verdant Summit", "Lustrous Razor", "Autumntrace"],
     echoSet: "Celestial Light",
-    mainStats: ["Cost 4: Crit Rate or Crit DMG", "Cost 3: Spectro DMG", "Cost 1: ATK%"],
-    subStats: ["Crit Rate", "Crit DMG", "ATK%", "Resonance Skill DMG", "Energy Regen"],
+    mainStats: ["Cost 4: Crit Rate or Crit DMG", "Cost 3: Spectro DMG + ATK% or Spectro DMG", "Cost 1: ATK%"],
+    subStats: ["Crit Rate", "Crit DMG", "ATK%", "Resonance Skill DMG", "Energy Regen to comfort"],
     skillPriority: ["Forte Circuit", "Resonance Skill", "Resonance Liberation", "Intro Skill", "Basic Attack"],
-    teams: ["Jinhsi + coordinated attacker + Verina", "Jinhsi + quick-swap support + sustain"],
+    teams: ["Jinhsi + Zhezhi/Yuanwu/Mortefi + Shorekeeper", "Jinhsi + coordinated attacker + Verina"],
     notes: [
-      "This page should eventually include Forte stack generation examples.",
-      "Use tables for sequence upgrades only after verifying values in-game."
+      "With signature weapon, Spectro DMG plus ATK% Cost 3 echoes are a clean default; double Spectro is still fine with better rolls.",
+      "Add roughly 30% Energy Regen only if Liberation timing feels inconsistent in your team."
     ]
   },
   {
@@ -99,21 +99,21 @@ export const characters: CharacterBuild[] = [
     element: "Fusion",
     weapon: "Sword",
     role: "DPS / Fusion Support",
-    status: "Draft",
+    status: "Verified",
     priority: "Situational",
-    updated: "2026-06-26",
+    updated: "2026-06-27",
     summary:
-      "Fusion sword unit that can act as a damage dealer or amplifier depending on team needs and investment.",
+      "2.6-checked Fusion sword unit for dual-DPS and quickswap teams. Build her as Molten Rift DPS or Moonlit Clouds support depending on the team.",
     bestWeapon: "Blazing Brilliance",
-    alternativeWeapons: ["Emerald of Genesis", "Commando of Conviction", "Sword of Night"],
+    alternativeWeapons: ["Emerald of Genesis", "Lumingloss", "Commando of Conviction"],
     echoSet: "Molten Rift",
-    mainStats: ["Cost 4: Crit Rate or Crit DMG", "Cost 3: Fusion DMG", "Cost 1: ATK%"],
-    subStats: ["Crit Rate", "Crit DMG", "ATK%", "Resonance Skill DMG", "Energy Regen"],
+    mainStats: ["Cost 4: Crit Rate or Crit DMG", "Cost 3: Fusion DMG + ATK% or Fusion DMG", "Cost 1: ATK%"],
+    subStats: ["Crit Rate", "Crit DMG", "ATK%", "Resonance Skill DMG", "Energy Regen to about 20%"],
     skillPriority: ["Forte Circuit", "Resonance Skill", "Resonance Liberation", "Basic Attack", "Intro Skill"],
-    teams: ["Changli + Fusion carry + sustain", "Changli + quick-swap DPS + Verina"],
+    teams: ["Encore/Jinhsi/Chixia + Changli + sustain", "Changli + quick-swap DPS + Shorekeeper"],
     notes: [
-      "Separate carry and support builds if search traffic justifies it.",
-      "Add matchup notes for Tower-style endgame content."
+      "Molten Rift is the default DPS set; Moonlit Clouds is the support option for teams that want her Outro value.",
+      "Quickswap routes have a higher ceiling, but the page keeps the baseline rotation readable for newer players."
     ]
   },
   {
@@ -123,21 +123,21 @@ export const characters: CharacterBuild[] = [
     element: "Spectro",
     weapon: "Rectifier",
     role: "Sustain / Crit Support",
-    status: "Draft",
+    status: "Verified",
     priority: "Core",
-    updated: "2026-06-26",
+    updated: "2026-06-27",
     summary:
-      "Teamwide sustain and support option with strong value in difficult content. Keep exact breakpoints tied to live-patch testing.",
+      "2.6-checked premium sustain and crit support. Her first build check is reaching the 250% displayed Energy Regen breakpoint.",
     bestWeapon: "Stellar Symphony",
     alternativeWeapons: ["Variation", "Rectifier of Voyager"],
     echoSet: "Rejuvenating Glow",
-    mainStats: ["Cost 4: Healing Bonus", "Cost 3: Energy Regen", "Cost 1: HP%"],
-    subStats: ["Energy Regen", "HP%", "Crit Rate", "Resonance Liberation DMG"],
+    mainStats: ["Cost 4: Crit DMG or Healing Bonus", "Cost 3: Energy Regen", "Cost 1: HP%"],
+    subStats: ["Energy Regen to 250%", "HP%", "Crit DMG", "Healing Bonus"],
     skillPriority: ["Resonance Liberation", "Forte Circuit", "Resonance Skill", "Intro Skill", "Basic Attack"],
-    teams: ["Any main DPS + Shorekeeper + sub DPS", "Crit-scaling carry + Shorekeeper + amplifier"],
+    teams: ["Jinhsi/Zhezhi + Shorekeeper + coordinated attacker", "Xiangli Yao/Yinlin + Shorekeeper + amplifier"],
     notes: [
-      "Create a small breakpoint calculator if this page starts ranking.",
-      "Avoid claiming best-in-slot numbers until verified against current content."
+      "2.6 rerun traffic should lead with the 250% ER breakpoint because it is the practical build gate.",
+      "Stellar Symphony is the ceiling weapon; Variation remains the most practical fallback."
     ]
   },
   {
@@ -147,21 +147,21 @@ export const characters: CharacterBuild[] = [
     element: "Fusion",
     weapon: "Pistols",
     role: "Off-field Damage",
-    status: "Draft",
+    status: "Verified",
     priority: "Budget",
-    updated: "2026-06-26",
+    updated: "2026-06-27",
     summary:
-      "Accessible coordinated damage option, especially useful for teams that benefit from follow-up attacks and low field time.",
+      "2.6-checked budget off-field Fusion sub-DPS. He is most valuable in Heavy Attack windows, especially beside Jiyan.",
     bestWeapon: "Static Mist",
-    alternativeWeapons: ["Novaburst", "Pistols of Night", "Pistols of Voyager"],
+    alternativeWeapons: ["Cadenza", "Novaburst", "Pistols of Voyager"],
     echoSet: "Moonlit Clouds",
-    mainStats: ["Cost 4: Crit Rate or Crit DMG", "Cost 3: Fusion DMG", "Cost 1: ATK%"],
-    subStats: ["Energy Regen", "Crit Rate", "Crit DMG", "ATK%", "Resonance Liberation DMG"],
+    mainStats: ["Cost 4: Crit Rate or Crit DMG", "Cost 3: Energy Regen or Fusion DMG", "Cost 1: ATK%"],
+    subStats: ["Energy Regen to about 160%", "Crit Rate", "Crit DMG", "ATK%", "Resonance Liberation DMG"],
     skillPriority: ["Resonance Liberation", "Resonance Skill", "Forte Circuit", "Intro Skill", "Basic Attack"],
-    teams: ["Jiyan + Mortefi + sustain", "Heavy-attack carry + Mortefi + amplifier"],
+    teams: ["Jiyan + Mortefi + Verina", "Heavy-attack carry + Mortefi + Shorekeeper"],
     notes: [
-      "Good first guide for free-to-play search traffic.",
-      "Add sequence recommendations in a separate compact table."
+      "Moonlit Clouds and Impermanence Heron keep him focused on team utility rather than personal field time.",
+      "Prioritize enough Energy Regen to refresh coordinated damage before chasing crit rolls."
     ]
   }
 ];

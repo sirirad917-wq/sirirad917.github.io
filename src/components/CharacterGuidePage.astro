@@ -11,6 +11,7 @@ import {
 import type { CharacterBuild } from "@data/characters";
 import { getCharacters } from "@data/localizedCharacters";
 import { getCharacterResearch } from "@data/research";
+import { getPatchGuide } from "@data/patchGuides";
 import { getCharacterAssets } from "@data/assets";
 
 interface Props {
@@ -120,6 +121,23 @@ const isDps = /DPS|carry|输出|主C|副C|Burst/i.test(character.role);
 const targetStats = isDps ? copy.targetDps : copy.targetSupport;
 const fieldTime = /off-field|Sustain|Support|后台|生存|辅助|治疗/i.test(character.role) ? copy.lowField : copy.highField;
 const research = getCharacterResearch(character.slug, lang);
+const patchGuide = getPatchGuide(character.slug, lang);
+const patchCopy =
+  lang === "zh"
+    ? {
+        navLabel: "2.6",
+        kicker: "2.6 版本校对",
+        reviewed: "校对时间",
+        checkpoints: "速查结论",
+        changes: "本版更新点"
+      }
+    : {
+        navLabel: "2.6",
+        kicker: "Patch 2.6 check",
+        reviewed: "Reviewed",
+        checkpoints: "Quick checkpoints",
+        changes: "What changed"
+      };
 const researchCopy =
   lang === "zh"
     ? {
@@ -148,7 +166,17 @@ const visualCopy =
         echoPreview: "Echo preview",
         visualSource: "Image source"
       };
-const navItems = [...copy.nav, { id: "research", label: researchCopy.navLabel }];
+const navItems = [
+  ...copy.nav,
+  ...(patchGuide ? [{ id: "patch-26", label: patchCopy.navLabel }] : []),
+  { id: "research", label: researchCopy.navLabel }
+];
+const publishMessage =
+  character.status === "Verified"
+    ? lang === "zh"
+      ? "本页已按 2.6 版本资料完成一次校对；后续如果角色、武器或声骸机制调整，再继续复核。"
+      : "This page has been checked against 2.6 guide sources; revisit it when characters, weapons, or Sonata sets change."
+    : copy.draftWarning;
 ---
 
 <Layout title={title} description={description} lang={lang}>
@@ -350,6 +378,36 @@ const navItems = [...copy.nav, { id: "research", label: researchCopy.navLabel }]
         </div>
       </article>
 
+      {
+        patchGuide && (
+          <article class="guide-card patch-card" id="patch-26">
+            <header class="guide-card-head">
+              <p>{patchCopy.kicker}</p>
+              <h2>{patchGuide.title}</h2>
+            </header>
+            <div class="patch-verdict">
+              <strong>Version {patchGuide.patch}</strong>
+              <span>
+                {patchCopy.reviewed} {patchGuide.reviewedAt}
+              </span>
+              <p>{patchGuide.verdict}</p>
+            </div>
+            <section class="patch-checkpoints" aria-label={patchCopy.checkpoints}>
+              {patchGuide.checkpoints.map((item) => (
+                <div class="patch-checkpoint">
+                  <span>{item.label}</span>
+                  <strong>{item.value}</strong>
+                </div>
+              ))}
+            </section>
+            <h3>{patchCopy.changes}</h3>
+            <ul class="research-summary patch-list">
+              {patchGuide.changes.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        )
+      }
+
       <article class="guide-card research-card" id="research">
         <header class="guide-card-head">
           <p>{researchCopy.kicker}</p>
@@ -378,7 +436,7 @@ const navItems = [...copy.nav, { id: "research", label: researchCopy.navLabel }]
           <p>{copy.publishNote}</p>
           <h2>{locale.guide.editorialNotes}</h2>
         </header>
-        <p>{copy.draftWarning}</p>
+        <p>{publishMessage}</p>
         <ul class="plain-list tight-list">
           {character.notes.map((note) => <li>{note}</li>)}
         </ul>

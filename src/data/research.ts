@@ -13,99 +13,109 @@ const officialGuide = {
   url: "https://wuwaguide.kurogames.com/"
 };
 
+const officialPatch26 = {
+  label: "Official Version 2.6 Patch Notes",
+  url: "https://wutheringwaves.kurogames.com/en/main/news/detail/3194"
+};
+
 const research: Record<string, ResearchEntry> = {
   verina: {
     summary: {
       en: [
-        "Cross-source consensus treats Verina as a low-field universal sustain and amplifier.",
-        "Prioritize rotation comfort first: Energy Regen and healing uptime matter more than personal damage.",
-        "Use her as the benchmark support page template before writing niche support guides."
+        "2.6 cross-check: Verina remains a low-field universal sustain; no new 2.6 Sonata set changes her default recommendation.",
+        "Guide consensus still favors Rejuvenating Glow, Bell-Borne Geochelone, Healing Bonus, Energy Regen, and ATK% scaling.",
+        "Variation is the comfort pick for Concerto flow, while Jinzhou Keeper is worth mentioning for buff-oriented accounts."
       ],
       zh: [
-        "多来源共识：维里奈是低站场、泛用治疗与增益位。",
-        "优先保证循环手感，共鸣效率和治疗覆盖比个人伤害更重要。",
-        "可以把她当成治疗/辅助角色页的模板，再扩展到其他辅助。"
+        "2.6 交叉校对：维里奈仍是低站场泛用生存位，2.6 新套装没有改变她的默认推荐。",
+        "主流攻略共识仍是隐世回光、鸣钟之龟、治疗加成、共鸣效率和攻击百分比。",
+        "奇幻变奏偏循环手感，今州守望则适合想补队伍增益的账号单独备注。"
       ]
     },
     sources: [
       officialGuide,
-      { label: "Prydwen Verina Build", url: "https://www.prydwen.gg/wuthering-waves/characters/verina" },
-      { label: "WutheringLab Verina Build", url: "https://wutheringlab.com/character/verina-build/" }
+      officialPatch26,
+      { label: "WutheringLab Verina Build", url: "https://wutheringlab.com/character/verina-build/" },
+      { label: "Prydwen Verina Build", url: "https://www.prydwen.gg/wuthering-waves/characters/verina" }
     ]
   },
   jiyan: {
     summary: {
       en: [
-        "Most guides frame Jiyan as a burst-window Aero carry whose meaningful damage is tied to Liberation uptime.",
-        "Heavy Attack synergy is the reason Mortefi remains one of his most common partners.",
-        "Energy Regen targets should be tested per team; too little ER makes his rotation feel clunky."
+        "2.6 cross-check: Jiyan's standard build is still Sierra Gale with Verdant Summit; Law of Harmony and Crown of Valor do not replace it.",
+        "External guides keep flagging Heavy Attack synergy, which is why Mortefi remains his clearest support partner.",
+        "Energy Regen is not the main damage stat, but a small amount is worth listing because low ER is what makes rotations feel rough."
       ],
       zh: [
-        "多来源把忌炎定位为围绕共鸣解放爆发窗口输出的气动主C。",
-        "莫特斐常见绑定忌炎，核心原因是重击伤害相关增益与协同输出。",
-        "共鸣效率需要按具体队伍实测；太低会让大招循环明显卡手。"
+        "2.6 交叉校对：忌炎常规方案仍是啸谷长风 + 苍鳞千嶂，Law of Harmony / Crown of Valor 不替代他的常规配装。",
+        "外部攻略持续强调重击收益，因此莫特斐依然是最直接的辅助搭档。",
+        "共鸣效率不是主要伤害词条，但低共鸣效率会让大招窗口卡手，所以页面需要单独提醒。"
       ]
     },
     sources: [
       officialGuide,
-      { label: "Prydwen Jiyan Build", url: "https://www.prydwen.gg/wuthering-waves/characters/jiyan" },
+      officialPatch26,
       { label: "WutheringLab Jiyan Build", url: "https://wutheringlab.com/character/jiyan-build/" },
+      { label: "Prydwen Jiyan Build", url: "https://www.prydwen.gg/wuthering-waves/characters/jiyan" },
       { label: "Game8 Jiyan Build", url: "https://game8.co/games/Wuthering-Waves/archives/454216" }
     ]
   },
   jinhsi: {
     summary: {
       en: [
-        "Jinhsi guide sources emphasize Forte stack management and coordinated-attack teammates.",
-        "Her damage is concentrated in large Spectro burst windows, so overkill and wave pacing matter.",
-        "Team recommendations should separate easy standard setups from optimized quickswap variants."
+        "2.6 cross-check: Jinhsi remains a high-value Spectro burst DPS with Celestial Light and Jue as the main build direction.",
+        "Coordinated-attack teammates are the practical build gate because they help feed Incandescence for her enhanced skill window.",
+        "Cost 3 Spectro DMG plus ATK% is slightly favored with signature weapon, but better sub-stats can still justify double Spectro."
       ],
       zh: [
-        "今汐攻略的重点通常是共鸣回路层数管理，以及能提供协同攻击的队友。",
-        "她的伤害集中在高爆发衍射窗口，容易受转波和溢出伤害影响。",
-        "配队建议最好拆成易用标准队和高上限速切队。"
+        "2.6 交叉校对：今汐仍是高价值衍射爆发主C，核心方向是浮星祛暗与角。",
+        "协同攻击队友是实战关键，因为他们决定韶光层数与强化技能窗口是否顺畅。",
+        "专武体系下 3 费衍射伤害 + 攻击百分比略稳；如果副词条更好，双衍射仍然可用。"
       ]
     },
     sources: [
       officialGuide,
-      { label: "Prydwen Jinhsi Build", url: "https://www.prydwen.gg/wuthering-waves/characters/jinhsi" },
-      { label: "WutheringLab Jinhsi Build", url: "https://wutheringlab.com/character/jinhsi-build/" }
+      officialPatch26,
+      { label: "WutheringLab Jinhsi Build", url: "https://wutheringlab.com/character/jinhsi-build/" },
+      { label: "Prydwen Jinhsi Build", url: "https://www.prydwen.gg/wuthering-waves/characters/jinhsi" }
     ]
   },
   changli: {
     summary: {
       en: [
-        "Changli is commonly discussed as a Fusion damage dealer with strong quickswap and dual-DPS value.",
-        "Several guides warn that advanced swap-cancel routes are mechanically intensive.",
-        "The page should separate casual rotation advice from high-ceiling optimization notes."
+        "2.6 cross-check: Changli is still best explained as a Fusion dual-DPS or quickswap unit, not a simple hypercarry.",
+        "Molten Rift remains the default personal DPS set; Moonlit Clouds should be framed as a support route for specific dual-DPS teams.",
+        "External guides commonly describe her higher-ceiling routes as mechanically demanding, so the page should keep a readable baseline."
       ],
       zh: [
-        "长离常被定位为热熔输出/速切核心，适合双C或速切体系。",
-        "多篇攻略都会提醒：高阶换人取消路线操作强度较高。",
-        "页面应拆开写普通玩家循环和高上限进阶技巧，避免新手被复杂手法劝退。"
+        "2.6 交叉校对：长离更适合解释成热熔双C/速切角色，而不是单纯站场大主C。",
+        "熔山裂谷仍是默认输出套装；轻云出月要写成特定双C队伍里的辅助路线。",
+        "外部攻略普遍认为她的高上限路线操作要求更高，所以页面需要保留易懂的基础循环。"
       ]
     },
     sources: [
       officialGuide,
-      { label: "Prydwen Changli Build", url: "https://www.prydwen.gg/wuthering-waves/characters/changli" },
-      { label: "WutheringLab Changli Build", url: "https://wutheringlab.com/character/changli-build/" }
+      officialPatch26,
+      { label: "WutheringLab Changli Build", url: "https://wutheringlab.com/character/changli-build/" },
+      { label: "Prydwen Changli Build", url: "https://www.prydwen.gg/wuthering-waves/characters/changli" }
     ]
   },
   shorekeeper: {
     summary: {
       en: [
-        "Shorekeeper is consistently described as a premium sustain/support with teamwide buffs.",
-        "Energy Regen requirements and Liberation uptime are the main practical build checks.",
-        "She deserves separate notes for general support use and optimized crit-buff rotations."
+        "2.6 cross-check: Shorekeeper had major rerun interest in 2.6 and remains a premium sustain for crit-scaling teams.",
+        "The most important practical breakpoint is 250% displayed Energy Regen for her crit support ceiling.",
+        "Rejuvenating Glow, Fallacy of No Return, Stellar Symphony, and Variation remain the cleanest recommendation stack."
       ],
       zh: [
-        "守岸人普遍被视为高价值生存/辅助位，核心卖点是全队增益和治疗。",
-        "实战配装重点是共鸣效率需求，以及共鸣解放覆盖率。",
-        "建议分开写泛用辅助玩法和追求暴击增益覆盖的优化循环。"
+        "2.6 交叉校对：守岸人在 2.6 有复刻需求，仍是暴击收益队伍的高价值生存辅助。",
+        "最重要的实战阈值是面板 250% 共鸣效率，它直接关系到暴击辅助上限。",
+        "隐世回光、无归的谬误、星序协响与奇幻变奏仍是最清晰的推荐组合。"
       ]
     },
     sources: [
       officialGuide,
+      officialPatch26,
       { label: "WutheringLab Shorekeeper Build", url: "https://wutheringlab.com/character/shorekeeper-build/" },
       { label: "Game8 Shorekeeper Build", url: "https://game8.co/games/Wuthering-Waves/archives/463667" }
     ]
@@ -113,20 +123,21 @@ const research: Record<string, ResearchEntry> = {
   mortefi: {
     summary: {
       en: [
-        "Mortefi is mainly valued for off-field coordinated attacks and Heavy Attack support.",
-        "He is repeatedly recommended with Jiyan because his Outro helps heavy-attack-focused damage windows.",
-        "His page should be written as both a budget sub-DPS guide and a Jiyan support module."
+        "2.6 cross-check: Mortefi is still a budget-friendly off-field Fusion support rather than a universal meta slot.",
+        "His value is clearest in Heavy Attack windows, especially with Jiyan, because his coordinated attacks and Outro match that damage profile.",
+        "Moonlit Clouds, Impermanence Heron, Static Mist, Cadenza, and about 160% Energy Regen are the core editorial recommendations."
       ],
       zh: [
-        "莫特斐的核心价值是后台协同攻击和重击相关辅助能力。",
-        "他常和忌炎一起出现，原因是延奏对重击输出窗口的帮助。",
-        "页面应同时面向平民后台副C，以及忌炎队专属组件来写。"
+        "2.6 交叉校对：莫特斐仍是平民友好的后台热熔辅助，而不是所有队伍都必带的泛用位。",
+        "他的价值最集中在重击窗口，尤其适合忌炎，因为协同攻击和延奏都贴合该输出类型。",
+        "轻云出月、无常凶鹭、停驻之烟、华彩乐段与约 160% 共鸣效率是页面核心推荐。"
       ]
     },
     sources: [
       officialGuide,
-      { label: "Prydwen Mortefi Build", url: "https://www.prydwen.gg/wuthering-waves/characters/mortefi" },
+      officialPatch26,
       { label: "WutheringLab Mortefi Build", url: "https://wutheringlab.com/character/mortefi-build/" },
+      { label: "Prydwen Mortefi Build", url: "https://www.prydwen.gg/wuthering-waves/characters/mortefi" },
       { label: "Game8 Mortefi Build", url: "https://game8.co/games/Wuthering-Waves/archives/454222" }
     ]
   }
@@ -137,7 +148,7 @@ export function getCharacterResearch(slug: string, lang: Lang) {
   if (!entry) {
     return {
       summary: [],
-      sources: [officialGuide]
+      sources: [officialGuide, officialPatch26]
     };
   }
 

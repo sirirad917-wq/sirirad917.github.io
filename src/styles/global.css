@@ -1508,6 +1508,7 @@ code {
 
 .guide-card.core-card,
 .guide-card.research-card,
+.guide-card.patch-card,
 .guide-card.note-card {
   grid-column: span 2;
 }
@@ -1753,6 +1754,78 @@ code {
   font-weight: 950;
 }
 
+.patch-card {
+  background:
+    linear-gradient(135deg, rgba(69, 196, 176, 0.14), transparent 38%),
+    linear-gradient(315deg, rgba(223, 201, 143, 0.1), transparent 42%),
+    var(--guide-panel);
+}
+
+.patch-verdict {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid rgba(223, 201, 143, 0.24);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.patch-verdict strong {
+  color: var(--guide-gold);
+  font-size: 1.1rem;
+}
+
+.patch-verdict span {
+  color: var(--guide-muted);
+  font-size: 0.82rem;
+  font-weight: 850;
+}
+
+.patch-verdict p {
+  margin: 0;
+  color: var(--guide-cream);
+  font-size: 1.04rem;
+  line-height: 1.65;
+}
+
+.patch-checkpoints {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.patch-checkpoint {
+  display: grid;
+  gap: 8px;
+  min-height: 92px;
+  padding: 13px;
+  border: 1px solid rgba(69, 196, 176, 0.22);
+  border-radius: 8px;
+  background: rgba(69, 196, 176, 0.09);
+}
+
+.patch-checkpoint span {
+  color: var(--guide-teal);
+  font-size: 0.76rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.patch-checkpoint strong {
+  color: var(--guide-cream);
+  line-height: 1.35;
+}
+
+.patch-card h3 {
+  margin-top: 6px;
+}
+
+.patch-list {
+  margin-top: 12px;
+}
+
 .research-summary {
   display: grid;
   gap: 10px;
@@ -1848,12 +1921,17 @@ code {
 
   .guide-card.core-card,
   .guide-card.research-card,
+  .guide-card.patch-card,
   .guide-card.note-card {
     grid-column: auto;
   }
 
   .guide-title-card {
     grid-template-columns: 1fr;
+  }
+
+  .patch-checkpoints {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .character-portrait-frame {
@@ -1912,6 +1990,10 @@ code {
 
   .echo-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .patch-checkpoints {
+    grid-template-columns: 1fr;
   }
 
   .echo-token-row {
