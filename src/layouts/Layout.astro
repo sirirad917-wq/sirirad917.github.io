@@ -1,0 +1,95 @@
+---
+import {
+  getAlternatePath,
+  getLocale,
+  getNavItems,
+  isActivePath,
+  siteMeta,
+  withLocalePath,
+  type Lang
+} from "@data/i18n";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: Lang;
+}
+
+const { title, description, lang = "en" } = Astro.props;
+const locale = getLocale(lang);
+const navItems = getNavItems(lang);
+const siteUrl = import.meta.env.PUBLIC_SITE_URL || siteMeta.url;
+const canonical = new URL(Astro.url.pathname, siteUrl).toString();
+const englishHref = getAlternatePath(Astro.url.pathname, "en");
+const chineseHref = getAlternatePath(Astro.url.pathname, "zh");
+const englishUrl = new URL(englishHref, siteUrl).toString();
+const chineseUrl = new URL(chineseHref, siteUrl).toString();
+const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+---
+
+<!doctype html>
+<html lang={locale.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={englishUrl} />
+    <link rel="alternate" hreflang="zh-Hans" href={chineseUrl} />
+    <link rel="alternate" hreflang="x-default" href={englishUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale.ogLocale} />
+    <meta property="og:image" content={`${siteUrl}/assets/tidal-command-banner.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0f766e" />
+    {
+      adsenseClient && (
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+          crossorigin="anonymous"
+        />
+      )
+    }
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href={withLocalePath(lang, "/")} aria-label={`${locale.name} home`}>
+        <span class="brand-mark">WL</span>
+        <span>
+          <strong>{locale.name}</strong>
+          <small>{locale.brandSmall}</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label={locale.navLabel}>
+        {
+          navItems.map((item) => (
+            <a href={item.href} aria-current={isActivePath(Astro.url.pathname, item.href) ? "page" : undefined}>
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+      <nav class="language-switch" aria-label={locale.languageLabel}>
+        <a href={englishHref} aria-current={lang === "en" ? "true" : undefined}>EN</a>
+        <a href={chineseHref} aria-current={lang === "zh" ? "true" : undefined}>中文</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>{locale.disclaimer}</p>
+      <nav aria-label={locale.footerLabel}>
+        <a href={withLocalePath(lang, "/privacy/")}>{locale.footer.privacy}</a>
+        <a href={withLocalePath(lang, "/about/")}>{locale.footer.about}</a>
+        <a href="/sitemap-index.xml">{locale.footer.sitemap}</a>
+      </nav>
+    </footer>
+  </body>
+</html>

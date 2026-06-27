@@ -1,0 +1,107 @@
+---
+import Layout from "@layouts/Layout.astro";
+import { formatStatus, getLocale, withLocalePath, type Lang } from "@data/i18n";
+import { getCharacterAssets } from "@data/assets";
+import { getCharacters, getElements } from "@data/localizedCharacters";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const locale = getLocale(lang);
+const characters = getCharacters(lang);
+const elements = getElements(lang);
+---
+
+<Layout title={`${locale.characters.metaTitle} - ${locale.name}`} description={locale.characters.metaDescription} lang={lang}>
+  <section class="page-hero compact">
+    <p class="eyebrow">{locale.characters.eyebrow}</p>
+    <h1>{locale.characters.title}</h1>
+    <p class="lede">{locale.characters.lead}</p>
+  </section>
+
+  <section class="filter-bar" aria-label={locale.characters.filtersLabel}>
+    <label>
+      <span>{locale.characters.searchLabel}</span>
+      <input type="search" data-search placeholder={locale.characters.searchPlaceholder} />
+    </label>
+    <div class="segmented" aria-label={locale.characters.elementFiltersLabel}>
+      <button type="button" data-filter="all" aria-pressed="true">{locale.characters.all}</button>
+      {elements.map((element) => <button type="button" data-filter={element}>{element}</button>)}
+    </div>
+  </section>
+
+  <section class="table-wrap" aria-label={locale.characters.tableLabel}>
+    <table>
+      <thead>
+        <tr>
+          {locale.characters.columns.map((column) => <th>{column}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          characters.map((character) => {
+            const assets = getCharacterAssets(character.slug);
+            return (
+              <tr
+                data-character
+                data-element={character.element}
+                data-index={`${character.slug} ${character.name} ${character.role} ${character.weapon} ${character.element}`}
+              >
+                <td>
+                  <a class="table-character-link" href={withLocalePath(lang, `/characters/${character.slug}/`)}>
+                    <span class="table-avatar">
+                      <img src={assets.portrait} alt="" loading="lazy" />
+                    </span>
+                    <span>{character.name}</span>
+                  </a>
+                </td>
+                <td>{character.role}</td>
+                <td>
+                  <span class="table-element">
+                    <img src={assets.elementIcon} alt="" loading="lazy" />
+                    {character.element}
+                  </span>
+                </td>
+                <td>{character.weapon}</td>
+                <td>{character.echoSet}</td>
+                <td>
+                  <span class={`status ${character.status.toLowerCase()}`}>{formatStatus(character.status, lang)}</span>
+                </td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <script>
+    const search = document.querySelector("[data-search]");
+    const rows = Array.from(document.querySelectorAll("[data-character]"));
+    const filterButtons = Array.from(document.querySelectorAll("[data-filter]"));
+    let activeElement = "all";
+
+    function applyFilters() {
+      const query = search instanceof HTMLInputElement ? search.value.trim().toLowerCase() : "";
+      for (const row of rows) {
+        const element = row.getAttribute("data-element");
+        const index = row.getAttribute("data-index")?.toLowerCase() ?? "";
+        const matchesElement = activeElement === "all" || element === activeElement;
+        const matchesSearch = query.length === 0 || index.includes(query);
+        row.toggleAttribute("hidden", !(matchesElement && matchesSearch));
+      }
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeElement = button.getAttribute("data-filter") ?? "all";
+        filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        applyFilters();
+      });
+    });
+
+    search?.addEventListener("input", applyFilters);
+  </script>
+</Layout>

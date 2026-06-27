@@ -1,0 +1,26 @@
+---
+import Layout from "@layouts/Layout.astro";
+import { getLocale, type Lang } from "@data/i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const locale = getLocale(lang);
+---
+
+<Layout title={`${locale.about.metaTitle} - ${locale.name}`} description={locale.about.metaDescription} lang={lang}>
+  <section class="page-hero compact">
+    <p class="eyebrow">{locale.about.eyebrow}</p>
+    <h1>{locale.name}</h1>
+    <p class="lede">{locale.disclaimer}</p>
+  </section>
+
+  <section class="section-shell prose">
+    <h2>{locale.about.editorialTitle}</h2>
+    <p>{locale.about.editorialBody}</p>
+    <h2>{locale.about.contactTitle}</h2>
+    <p>{locale.about.contactBody}</p>
+  </section>
+</Layout>

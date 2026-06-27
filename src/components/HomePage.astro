@@ -1,0 +1,120 @@
+---
+import AdSlot from "@components/AdSlot.astro";
+import Layout from "@layouts/Layout.astro";
+import { formatStatus, getContentQueue, getLocale, siteMeta, withLocalePath, type Lang } from "@data/i18n";
+import { getCharacterAssets } from "@data/assets";
+import { getCharacters } from "@data/localizedCharacters";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const locale = getLocale(lang);
+const characters = getCharacters(lang);
+const featured = characters.filter((character) => character.priority === "Core").slice(0, 4);
+const contentQueue = getContentQueue(lang);
+const siteUrl = import.meta.env.PUBLIC_SITE_URL || siteMeta.url;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: locale.name,
+  url: new URL(withLocalePath(lang, "/"), siteUrl).toString(),
+  description: locale.tagline,
+  inLanguage: locale.htmlLang
+};
+---
+
+<Layout title={`${locale.name} - ${locale.home.metaTitle}`} description={locale.tagline} lang={lang}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <section class="command-board">
+    <div class="board-copy">
+      <p class="eyebrow">{locale.home.updated} {siteMeta.lastUpdated}</p>
+      <h1>{locale.home.heroTitle}</h1>
+      <p class="lede">{locale.home.heroLead}</p>
+      <div class="quick-actions" aria-label={locale.home.quickActionsLabel}>
+        <a class="button primary" href={withLocalePath(lang, "/characters/")}>{locale.home.browseBuilds}</a>
+        <a class="button" href={withLocalePath(lang, "/version/")}>{locale.home.patchChecklist}</a>
+      </div>
+    </div>
+    <figure class="board-art">
+      <img src="/assets/tidal-command-banner.png" alt={locale.home.imageAlt} />
+    </figure>
+  </section>
+
+  <section class="metric-strip" aria-label={locale.home.metricsLabel}>
+    <article>
+      <span>{characters.length}</span>
+      <p>{locale.home.starterPages}</p>
+    </article>
+    <article>
+      <span>{featured.length}</span>
+      <p>{locale.home.corePages}</p>
+    </article>
+    <article>
+      <span>{contentQueue.length}</span>
+      <p>{locale.home.queuedIdeas}</p>
+    </article>
+  </section>
+
+  <AdSlot slot="0000000001" />
+
+  <section class="section-shell">
+    <div class="section-heading">
+      <p class="eyebrow">{locale.home.priorityEyebrow}</p>
+      <h2>{locale.home.priorityTitle}</h2>
+    </div>
+    <div class="build-grid">
+      {
+        featured.map((character) => {
+          const assets = getCharacterAssets(character.slug);
+          return (
+            <a class="build-card visual-build-card" href={withLocalePath(lang, `/characters/${character.slug}/`)}>
+              <div class="build-card-art">
+                <img src={assets.portrait} alt={character.name} loading="lazy" />
+              </div>
+              <div class="card-topline">
+                <span>{character.element}</span>
+                <span>{formatStatus(character.status, lang)}</span>
+              </div>
+              <h3>{character.name}</h3>
+              <p>{character.role}</p>
+              <dl>
+                <div>
+                  <dt>{locale.home.weaponLabel}</dt>
+                  <dd>{character.weapon}</dd>
+                </div>
+                <div>
+                  <dt>{locale.home.setLabel}</dt>
+                  <dd>{character.echoSet}</dd>
+                </div>
+              </dl>
+              <div class="card-gear-strip">
+                <img src={assets.weaponIcon} alt="" loading="lazy" />
+                {assets.echoIcons.slice(0, 3).map((icon) => <img src={icon} alt="" loading="lazy" />)}
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <section class="section-shell split-section">
+    <div>
+      <p class="eyebrow">{locale.home.editorialEyebrow}</p>
+      <h2>{locale.home.editorialTitle}</h2>
+    </div>
+    <div class="queue-list">
+      {
+        contentQueue.map((item) => (
+          <article>
+            <span>{item.priority}</span>
+            <h3>{item.title}</h3>
+            <p>{item.intent}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

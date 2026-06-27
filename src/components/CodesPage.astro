@@ -1,0 +1,42 @@
+---
+import Layout from "@layouts/Layout.astro";
+import { formatStatus, getLocale, getRedeemCodes, type Lang } from "@data/i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const locale = getLocale(lang);
+const redeemCodes = getRedeemCodes(lang);
+---
+
+<Layout title={`${locale.codes.metaTitle} - ${locale.name}`} description={locale.codes.metaDescription} lang={lang}>
+  <section class="page-hero compact">
+    <p class="eyebrow">{locale.codes.eyebrow}</p>
+    <h1>{locale.codes.title}</h1>
+    <p class="lede">{locale.codes.lead}</p>
+  </section>
+
+  <section class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          {locale.codes.columns.map((column) => <th>{column}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          redeemCodes.map((item) => (
+            <tr>
+              <td><code>{item.code}</code></td>
+              <td>{item.reward}</td>
+              <td><span class="status draft">{formatStatus(item.status, lang)}</span></td>
+              <td>{item.checkedAt}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+</Layout>

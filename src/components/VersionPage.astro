@@ -1,0 +1,26 @@
+---
+import Layout from "@layouts/Layout.astro";
+import { getLocale, getVersionTasks, siteMeta, type Lang } from "@data/i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const locale = getLocale(lang);
+const versionTasks = getVersionTasks(lang);
+---
+
+<Layout title={`${locale.version.metaTitle} - ${locale.name}`} description={locale.version.metaDescription} lang={lang}>
+  <section class="page-hero compact">
+    <p class="eyebrow">{siteMeta.currentPatch[lang]}</p>
+    <h1>{locale.version.title}</h1>
+    <p class="lede">{locale.version.lead}</p>
+  </section>
+
+  <section class="section-shell">
+    <div class="check-panel">
+      {versionTasks.map((task) => <label><input type="checkbox" /> <span>{task}</span></label>)}
+    </div>
+  </section>
+</Layout>

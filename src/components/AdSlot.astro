@@ -1,0 +1,26 @@
+---
+interface Props {
+  slot: string;
+}
+
+const { slot } = Astro.props;
+const client = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+---
+
+{
+  client && (
+    <aside class="ad-slot" aria-label="Advertisement">
+      <ins
+        class="adsbygoogle"
+        style="display:block"
+        data-ad-client={client}
+        data-ad-slot={slot}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
+      <script is:inline>
+        {`(adsbygoogle = window.adsbygoogle || []).push({});`}
+      </script>
+    </aside>
+  )
+}

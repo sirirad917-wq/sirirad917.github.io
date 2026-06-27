@@ -1,0 +1,391 @@
+---
+import AdSlot from "@components/AdSlot.astro";
+import Layout from "@layouts/Layout.astro";
+import {
+  formatStatus,
+  getLocale,
+  siteMeta,
+  withLocalePath,
+  type Lang
+} from "@data/i18n";
+import type { CharacterBuild } from "@data/characters";
+import { getCharacters } from "@data/localizedCharacters";
+import { getCharacterResearch } from "@data/research";
+import { getCharacterAssets } from "@data/assets";
+
+interface Props {
+  lang: Lang;
+  character: CharacterBuild;
+}
+
+const { lang, character } = Astro.props;
+const locale = getLocale(lang);
+const allCharacters = getCharacters(lang);
+const assets = getCharacterAssets(character.slug);
+const title =
+  lang === "zh"
+    ? `${character.name}${locale.guide.metaSuffix} - ${locale.name}`
+    : `${character.name} ${locale.guide.metaSuffix} - ${locale.name}`;
+const description =
+  lang === "zh"
+    ? `${character.name}${locale.guide.metaDescription}`
+    : `${character.name} ${character.role} ${locale.guide.metaDescription}`;
+const guideJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline:
+    lang === "zh" ? `${character.name}${locale.guide.buildSuffix}` : `${character.name} ${locale.guide.buildSuffix}`,
+  dateModified: character.updated,
+  inLanguage: locale.htmlLang,
+  author: {
+    "@type": "Organization",
+    name: siteMeta.author[lang]
+  }
+};
+
+const copy =
+  lang === "zh"
+    ? {
+        characterSwitch: "角色切换",
+        routeLabel: "攻略路线",
+        verdict: "配装结论",
+        currentBuild: "当前推荐",
+        fieldTime: "站场时间",
+        lowField: "低",
+        highField: "高",
+        livePatch: "版本校对",
+        comboTitle: "核心配置",
+        mainEcho: "主声骸套装",
+        mainStats: "主词条",
+        subStatOrder: "副词条优先级",
+        skillPath: "技能路线",
+        weaponPicks: "武器选择",
+        teamShells: "配队方案",
+        publishNote: "发布备注",
+        bestInSlot: "毕业",
+        fallback: "过渡",
+        nav: [
+          { id: "overview", label: "概览" },
+          { id: "stats", label: "属性" },
+          { id: "echoes", label: "声骸" },
+          { id: "skills", label: "技能" },
+          { id: "weapons", label: "武器" },
+          { id: "teams", label: "配队" },
+          { id: "notes", label: "备注" }
+        ],
+        targetDps: ["暴击比例尽量均衡", "按循环需求补共鸣效率", "伤害加成优先于固定数值"],
+        targetSupport: ["优先保证循环所需共鸣效率", "先生存或治疗主属性", "团队功能优先于个人伤害"],
+        overviewBody: "先看这里就能决定怎么养：声骸套装、主词条、副词条和队伍方向都放在速查区。",
+        draftWarning: "这个页面仍是草稿模板。正式标记为已验证前，请按当前版本实测校对。",
+        rotationTitle: "循环占位",
+        rotationBody: "录制或计时自己的实战流程后，把简短循环写在这里。"
+      }
+    : {
+        characterSwitch: "Character switch",
+        routeLabel: "Guide route",
+        verdict: "Build verdict",
+        currentBuild: "Current pick",
+        fieldTime: "Field time",
+        lowField: "Low",
+        highField: "High",
+        livePatch: "Patch check",
+        comboTitle: "Core setup",
+        mainEcho: "Main echo set",
+        mainStats: "Main stats",
+        subStatOrder: "Sub-stat priority",
+        skillPath: "Skill route",
+        weaponPicks: "Weapon picks",
+        teamShells: "Team shells",
+        publishNote: "Publish note",
+        bestInSlot: "Best",
+        fallback: "Fallback",
+        nav: [
+          { id: "overview", label: "Overview" },
+          { id: "stats", label: "Stats" },
+          { id: "echoes", label: "Echoes" },
+          { id: "skills", label: "Skills" },
+          { id: "weapons", label: "Weapons" },
+          { id: "teams", label: "Teams" },
+          { id: "notes", label: "Notes" }
+        ],
+        targetDps: ["Keep Crit ratio balanced", "Add Energy Regen for rotation", "Prioritize damage bonus before flat stats"],
+        targetSupport: ["Meet Energy Regen for rotation", "Sustain or healing main stat first", "Team utility before personal damage"],
+        overviewBody: "Start here for the build decision: echo set, main stats, sub-stat order, and team direction are all in the quick panel.",
+        draftWarning: "This page is still a draft template. Verify exact values in the live patch before marking it as verified.",
+        rotationTitle: "Rotation stub",
+        rotationBody: "Add a short tested rotation here after recording or timing your own gameplay."
+      };
+
+const isDps = /DPS|carry|输出|主C|副C|Burst/i.test(character.role);
+const targetStats = isDps ? copy.targetDps : copy.targetSupport;
+const fieldTime = /off-field|Sustain|Support|后台|生存|辅助|治疗/i.test(character.role) ? copy.lowField : copy.highField;
+const research = getCharacterResearch(character.slug, lang);
+const researchCopy =
+  lang === "zh"
+    ? {
+        navLabel: "调研",
+        kicker: "来源交叉校对",
+        title: "全网调研摘要",
+        body: "这里不是搬运原文，而是把主流攻略站的共识整理成本站自己的编辑摘要，后续可以按版本继续复核。",
+        sources: "参考来源"
+      }
+    : {
+        navLabel: "Research",
+        kicker: "Cross-checked sources",
+        title: "Research summary",
+        body: "This section is an original editorial synthesis of common recommendations across major guide sources, not copied guide text.",
+        sources: "Reference sources"
+      };
+const visualCopy =
+  lang === "zh"
+    ? {
+        bestWeapon: "毕业武器",
+        echoPreview: "声骸预览",
+        visualSource: "图片来源"
+      }
+    : {
+        bestWeapon: "Best weapon",
+        echoPreview: "Echo preview",
+        visualSource: "Image source"
+      };
+const navItems = [...copy.nav, { id: "research", label: researchCopy.navLabel }];
+---
+
+<Layout title={title} description={description} lang={lang}>
+  <script type="application/ld+json" set:html={JSON.stringify(guideJsonLd)} />
+
+  <div class="guide-skin">
+    <section class="character-rail" aria-label={copy.characterSwitch}>
+      <div class="rail-track">
+        {
+          allCharacters.map((item) => {
+            const itemAssets = getCharacterAssets(item.slug);
+            return (
+              <a
+                class={`rail-chip ${item.slug === character.slug ? "active" : ""}`}
+                href={withLocalePath(lang, `/characters/${item.slug}/`)}
+                aria-current={item.slug === character.slug ? "page" : undefined}
+              >
+                <span class="rail-avatar">
+                  <img src={itemAssets.portrait} alt="" loading="lazy" />
+                </span>
+                <span>
+                  <strong>{item.name}</strong>
+                  <small>{item.element}</small>
+                </span>
+              </a>
+            );
+          })
+        }
+      </div>
+    </section>
+
+    <section class="guide-hero" id="overview">
+      <article class="guide-title-card">
+        <figure class="character-portrait-frame">
+          <img class="character-portrait" src={assets.portrait} alt={character.name} loading="eager" />
+          <span class="element-medallion">
+            <img src={assets.elementIcon} alt="" loading="eager" />
+          </span>
+        </figure>
+        <div class="role-copy">
+          <p class="eyebrow">{character.element} / {character.weapon}</p>
+          <h1>{character.name}{lang === "zh" ? locale.guide.buildSuffix : ` ${locale.guide.buildSuffix}`}</h1>
+          <p class="lede">{character.summary}</p>
+          <div class="guide-badges">
+            <span>{lang === "zh" ? `${character.rarity}${locale.guide.star}` : `${character.rarity}-${locale.guide.star}`}</span>
+            <span>{character.role}</span>
+            <span>{formatStatus(character.status, lang)}</span>
+            <span>{locale.guide.updated} {character.updated}</span>
+          </div>
+        </div>
+      </article>
+
+      <aside class="build-verdict" aria-label={copy.verdict}>
+        <div class="verdict-head">
+          <p class="eyebrow">{copy.verdict}</p>
+          <strong>{copy.currentBuild}</strong>
+        </div>
+        <div class="verdict-gear">
+          <div class="weapon-token">
+            <img src={assets.weaponIcon} alt="" loading="eager" />
+            <span>{visualCopy.bestWeapon}</span>
+          </div>
+          <div class="echo-token-row" aria-label={visualCopy.echoPreview}>
+            {assets.echoIcons.map((icon) => <img src={icon} alt="" loading="lazy" />)}
+          </div>
+        </div>
+        <div class="verdict-grid">
+          <div>
+            <span>{locale.guide.echoSet}</span>
+            <strong>{character.echoSet}</strong>
+          </div>
+          <div>
+            <span>{locale.guide.bestWeapon}</span>
+            <strong>{character.bestWeapon}</strong>
+          </div>
+          <div>
+            <span>{copy.fieldTime}</span>
+            <strong>{fieldTime}</strong>
+          </div>
+          <div>
+            <span>{copy.livePatch}</span>
+            <strong>{formatStatus(character.status, lang)}</strong>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <nav class="guide-anchor-nav" aria-label={copy.routeLabel}>
+      {
+        navItems.map((item, index) => (
+          <a href={`#${item.id}`}>
+            <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <strong>{item.label}</strong>
+          </a>
+        ))
+      }
+    </nav>
+
+    <AdSlot slot="0000000002" />
+
+    <section class="guide-board">
+      <article class="guide-card core-card" id="stats">
+        <header class="guide-card-head">
+          <p>{copy.comboTitle}</p>
+          <h2>{locale.guide.recommendedStats}</h2>
+        </header>
+        <div class="core-loadout">
+          <div class="loadout-main">
+            <div class="loadout-art">
+              <img src={assets.weaponIcon} alt="" loading="lazy" />
+              <span>{copy.bestInSlot}</span>
+            </div>
+            <div>
+              <span>{visualCopy.bestWeapon}</span>
+              <strong>{character.bestWeapon}</strong>
+              <small>{character.echoSet}</small>
+            </div>
+          </div>
+          <div class="loadout-grid">
+            {character.mainStats.map((stat) => <span>{stat}</span>)}
+          </div>
+        </div>
+        <div class="priority-panel">
+          <h3>{copy.subStatOrder}</h3>
+          <ol class="stat-priority">
+            {character.subStats.map((stat) => <li>{stat}</li>)}
+          </ol>
+        </div>
+      </article>
+
+      <article class="guide-card" id="echoes">
+        <header class="guide-card-head">
+          <p>{copy.mainEcho}</p>
+          <h2>{character.echoSet}</h2>
+        </header>
+        <p>{copy.overviewBody}</p>
+        <div class="echo-gallery" aria-label={visualCopy.echoPreview}>
+          {
+            assets.echoIcons.map((icon, index) => (
+              <figure>
+                <img src={icon} alt="" loading="lazy" />
+                <figcaption>{index === 0 ? copy.bestInSlot : `${copy.fallback} ${index}`}</figcaption>
+              </figure>
+            ))
+          }
+        </div>
+        <div class="target-list">
+          {targetStats.map((stat) => <span>{stat}</span>)}
+        </div>
+      </article>
+
+      <article class="guide-card" id="skills">
+        <header class="guide-card-head">
+          <p>{copy.skillPath}</p>
+          <h2>{locale.guide.skillPriority}</h2>
+        </header>
+        <ol class="skill-route">
+          {character.skillPriority.map((skill) => <li>{skill}</li>)}
+        </ol>
+        <div class="guide-callout">
+          <strong>{copy.rotationTitle}</strong>
+          <p>{copy.rotationBody}</p>
+        </div>
+      </article>
+
+      <article class="guide-card" id="weapons">
+        <header class="guide-card-head">
+          <p>{copy.weaponPicks}</p>
+          <h2>{locale.guide.weaponOptions}</h2>
+        </header>
+        <div class="weapon-list">
+          <div class="weapon-row featured">
+            <img class="gear-icon" src={assets.weaponIcon} alt="" loading="lazy" />
+            <span>{copy.bestInSlot}</span>
+            <strong>{character.bestWeapon}</strong>
+          </div>
+          {character.alternativeWeapons.map((weapon) => (
+            <div class="weapon-row">
+              <span>{copy.fallback}</span>
+              <strong>{weapon}</strong>
+            </div>
+          ))}
+        </div>
+      </article>
+
+      <article class="guide-card" id="teams">
+        <header class="guide-card-head">
+          <p>{copy.teamShells}</p>
+          <h2>{locale.guide.teamIdeas}</h2>
+        </header>
+        <div class="team-routes">
+          {
+            character.teams.map((team) => (
+              <div class="team-route">
+                {team.split("+").map((member) => <span>{member.trim()}</span>)}
+              </div>
+            ))
+          }
+        </div>
+      </article>
+
+      <article class="guide-card research-card" id="research">
+        <header class="guide-card-head">
+          <p>{researchCopy.kicker}</p>
+          <h2>{researchCopy.title}</h2>
+        </header>
+        <p>{researchCopy.body}</p>
+        <ul class="research-summary">
+          {research.summary.map((item) => <li>{item}</li>)}
+        </ul>
+        <div class="source-list" aria-label={researchCopy.sources}>
+          <strong>{researchCopy.sources}</strong>
+          <div>
+            {
+              research.sources.map((source) => (
+                <a href={source.url} target="_blank" rel="noopener noreferrer">
+                  {source.label}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </article>
+
+      <article class="guide-card note-card" id="notes">
+        <header class="guide-card-head">
+          <p>{copy.publishNote}</p>
+          <h2>{locale.guide.editorialNotes}</h2>
+        </header>
+        <p>{copy.draftWarning}</p>
+        <ul class="plain-list tight-list">
+          {character.notes.map((note) => <li>{note}</li>)}
+        </ul>
+        <a class="asset-credit" href={assets.sourceUrl} target="_blank" rel="noopener noreferrer">
+          {visualCopy.visualSource}: Wuthering.gg
+        </a>
+      </article>
+    </section>
+  </div>
+</Layout>

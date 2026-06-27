@@ -1,0 +1,16 @@
+---
+import CharacterGuidePage from "@components/CharacterGuidePage.astro";
+import { getCharacterBySlug } from "@data/localizedCharacters";
+import { characters } from "@data/characters";
+
+export function getStaticPaths() {
+  return characters.map((character) => ({
+    params: { slug: character.slug },
+    props: { character: getCharacterBySlug("zh", character.slug) }
+  }));
+}
+
+const { character } = Astro.props;
+---
+
+<CharacterGuidePage lang="zh" character={character} />
